@@ -2,16 +2,16 @@
 
 Esta rubrica detalha os sete critérios oficiais, **sem alterar critérios nem pesos**. Cada critério tem itens com pontuação fixa, para que dois corretores cheguem a notas próximas.
 
-| # | Critério | Pontos |
-|---|---|---|
-| 1 | Execução do laboratório e registro das evidências | 6,0 |
-| 2 | Análise de dados e indicadores | 6,0 |
-| 3 | Interpretação do modelo de risco | 4,0 |
-| 4 | Casos de teste com IA | 8,0 |
-| 5 | Cobertura e Quality Gate | 6,0 |
-| 6 | Decisão de release justificada | 6,0 |
-| 7 | Uso responsável da IA e reflexão ética | 4,0 |
-| | **Total** | **40,0** |
+| # | Critério                                          | Pontos |
+|---|---------------------------------------------------|--------|
+| 1 | Execução do laboratório e registro das evidências | 6,0    |
+| 2 | Análise de dados e indicadores                    | 6,0    |
+| 3 | Interpretação do modelo de risco                  | 4,0    |
+| 4 | Casos de teste com IA                             | 8,0    |
+| 5 | Cobertura e Quality Gate                          | 6,0    |
+| 6 | Decisão de release justificada                    | 6,0    |
+| 7 | Uso responsável da IA e reflexão ética            | 4,0    |
+|   | **Total**                                         | **40,0** |
 
 ## Como a nota é calculada
 
