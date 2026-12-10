@@ -22,9 +22,9 @@ Use `python tools/validar_entrega.py --atribuicao SUA_MATRICULA` para obter seus
 | Etapa                       | Hora de término (HH:MM) | Commit         |
 |-----------------------------|-------------------------|----------------|
 | 1. Instalação e verificação | 19:40                   | 60877fb        |
-| 2. Dados e quatro leituras  |  20:30                   | 3174984 |
-| 3. Modelo de risco | <<PREENCHER>> | <<PREENCHER>> |
-| 4. Casos com IA | <<PREENCHER>> | <<PREENCHER>> |
-| 5. Cobertura e Quality Gate | <<PREENCHER>> | <<PREENCHER>> |
-| 6. Evidência ausente | <<PREENCHER>> | <<PREENCHER>> |
-| 7. Decisão, IA e ética, entrega | <<PREENCHER>> | <<PREENCHER>> |
+| 2. Dados e quatro leituras  | 20:30                   | 3174984        |
+| 3. Modelo de risco          | 19:22                   | a619e58        |
+| 4. Casos com IA             | <<PREENCHER>>           | <<PREENCHER>>  |
+| 5. Cobertura e Quality Gate | <<PREENCHER>>           | <<PREENCHER>>  |
+| 6. Evidência ausente        | <<PREENCHER>>           | <<PREENCHER>>  |
+| 7. Decisão, IA e ética, entrega | <<PREENCHER>>           | <<PREENCHER>>  |

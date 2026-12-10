@@ -1,4 +1,43 @@
 {
   "schema_version": "1.0",
-  "cases": []
+  "cases": [
+    {
+      "identifier": "IA-EST-001-LIMITE",
+      "requirement_id": "REQ-EST-001",
+      "description": "Quantidade igual ao estoque disponivel (5 de 5) deve ser aceita e zerar estoque",
+      "scenario_type": "boundary",
+      "operation": "checkout",
+      "inputs": {
+        "stock": 5,
+        "quantity": 5,
+        "unit_price_cents": 10000,
+        "active": true
+      },
+      "expected": {
+        "accepted": true,
+        "order_count": 1,
+        "stock_after": 0,
+        "total_cents": 50000
+      }
+    },
+    {
+      "identifier": "IA-CAT-001-INATIVO",
+      "requirement_id": "REQ-CAT-001",
+      "description": "Produto inativo (active=false) deve ser rejeitado no checkout sem gerar pedido",
+      "scenario_type": "exception",
+      "operation": "checkout",
+      "inputs": {
+        "stock": 5,
+        "quantity": 1,
+        "unit_price_cents": 10000,
+        "active": false
+      },
+      "expected": {
+        "accepted": false,
+        "requirement_id": "REQ-CAT-001",
+        "order_count": 0,
+        "stock_after": 5
+      }
+    }
+  ]
 }

@@ -2,24 +2,24 @@
 
 Limite sugerido: 700 palavras. Copie o bloco abaixo uma vez para cada caso (use o `identifier` do caso no título).
 
-### <<PREENCHER: identifier do caso 1>>
+### IA-EST-001-LIMITE
 
-- **Requisito e trecho do requisito que fundamenta o esperado:** <<PREENCHER>>
-- **Como derivei o esperado a partir do requisito (conta ou regra):** <<PREENCHER>>
-- **O que a IA propôs:** <<PREENCHER>>
-- **O que alterei e por quê (ou "nada", com a verificação feita):** <<PREENCHER>>
-- **Revisão do caso executada no aplicativo (vN):** <<PREENCHER>>
-- **Execução (RUN-...), candidato e cenário:** <<PREENCHER>>
-- **Esperado × observado:** <<PREENCHER>>
-- **Interpretação do resultado (passou/falhou: o que isso prova e o que não prova):** <<PREENCHER>>
+- **Requisito e trecho do requisito que fundamenta o esperado:** `REQ-EST-001` — *"Se um item excede o estoque, o pedido é rejeitado, sem pedido confirmado e sem consumo de estoque. Quantidade **igual** ao estoque é aceita."*
+- **Como derivei o esperado a partir do requisito (conta ou regra):** Com produto ativo (`active = true`), `stock = 5`, `quantity = 5` e `unit_price_cents = 10000` (`SKU-CAFE`), a quantidade é igual ao estoque, logo o pedido deve ser aceito (`accepted = true`), confirmar 1 pedido (`order_count = 1`), zerar o estoque (`stock_after = 5 - 5 = 0`) e totalizar `5 × 10000 = 50000` centavos (`total_cents = 50000`), antes de qualquer execução.
+- **O que a IA propôs:** Propôs o caso `IA-EST-001-LIMITE` (`boundary`, operação `checkout`) com `stock: 5`, `quantity: 5`, `unit_price_cents: 10000`, `active: true` e `expected` com `accepted: true`, `order_count: 1`, `stock_after: 0`, `total_cents: 50000`, além das hipóteses para revisão humana.
+- **O que alterei e por quê (ou "nada", com a verificação feita):** Não alterei o JSON do caso; conferi na tela *Editar* cada campo de `inputs` e `expected` contra o `REQ-EST-001` em `docs/REQUISITOS.md` (fronteira `quantity == stock` e cálculo `5 × 10000 = 50000` em centavos inteiros) e registrei a nota de revisão humana antes de executar.
+- **Revisão do caso executada no aplicativo (vN):** `v2` (revisado antes da execução).
+- **Execução (RUN-...), candidato e cenário:** `RUN-c1b95b804189447ebe97edabedbd3a1a` (`CAND-A`, `cenario-beta`); `RUN-25b9fa6e2e014dbc9c5fd2150bfe8b38` (`CAND-C`, `cenario-beta`); `RUN-f391ca9403964f0db4a9bdb197f6edcc` (`CAND-B`, `cenario-alfa`).
+- **Esperado × observado:** Esperado `{"accepted": true, "order_count": 1, "stock_after": 0, "total_cents": 50000}` × Observado nos três candidatos: `{"accepted": true, "order_id": 1, "status": "confirmed", "subtotal_cents": 50000, "discount_cents": 0, "total_cents": 50000, "payment_result": "approved", "order_count": 1, "stock_after": 0}` — **passed**.
+- **Interpretação do resultado (passou/falhou: o que isso prova e o que não prova):** O caso **passou** nos três candidatos. Isso prova que, para a fronteira exata `quantity == stock` (`5 == 5`) com produto ativo, a implementação aceitou o pedido, debitou 5 unidades e calculou `50000` centavos conforme `REQ-EST-001`. **Não prova** que o sistema rejeita corretamente `quantity > stock`, nem que outras combinações (com cupom ou pagamento recusado) funcionem. A hipótese de "oráculo errado" foi descartada porque o esperado foi derivado diretamente do texto e da conta do requisito antes da execução.
 
-### <<PREENCHER: identifier do caso 2>>
+### IA-CAT-001-INATIVO
 
-- **Requisito e trecho do requisito que fundamenta o esperado:** <<PREENCHER>>
-- **Como derivei o esperado a partir do requisito (conta ou regra):** <<PREENCHER>>
-- **O que a IA propôs:** <<PREENCHER>>
-- **O que alterei e por quê (ou "nada", com a verificação feita):** <<PREENCHER>>
-- **Revisão do caso executada no aplicativo (vN):** <<PREENCHER>>
-- **Execução (RUN-...), candidato e cenário:** <<PREENCHER>>
-- **Esperado × observado:** <<PREENCHER>>
-- **Interpretação do resultado (passou/falhou: o que isso prova e o que não prova):** <<PREENCHER>>
+- **Requisito e trecho do requisito que fundamenta o esperado:** `REQ-CAT-001` — *"Apenas produto **ativo** entra no carrinho e no pedido."*
+- **Como derivei o esperado a partir do requisito (conta ou regra):** Com `active = false`, mesmo havendo estoque disponível (`stock = 5`, `quantity = 1`, `unit_price_cents = 10000`), o produto não pode entrar no pedido; portanto, deve ser rejeitado (`accepted = false`), apontando `requirement_id = "REQ-CAT-001"`, sem pedido confirmado (`order_count = 0`) e mantendo o estoque intacto (`stock_after = 5`).
+- **O que a IA propôs:** Propôs o caso `IA-CAT-001-INATIVO` (`exception`, operação `checkout`) com `stock: 5`, `quantity: 1`, `unit_price_cents: 10000`, `active: false` e `expected` com `accepted: false`, `requirement_id: "REQ-CAT-001"`, `order_count: 0`, `stock_after: 5`, além das hipóteses de revisão.
+- **O que alterei e por quê (ou "nada", com a verificação feita):** Não alterei o JSON do caso; conferi na tela *Editar* que as entradas e as chaves observáveis de `expected` correspondem ao `REQ-CAT-001` e à tabela de violações de regra de negócio de `docs/REQUISITOS.md`, registrando a nota de revisão antes da execução.
+- **Revisão do caso executada no aplicativo (vN):** `v2` (revisado antes da execução).
+- **Execução (RUN-...), candidato e cenário:** `RUN-c1b95b804189447ebe97edabedbd3a1a` (`CAND-A`, `cenario-beta`); `RUN-25b9fa6e2e014dbc9c5fd2150bfe8b38` (`CAND-C`, `cenario-beta`); `RUN-f391ca9403964f0db4a9bdb197f6edcc` (`CAND-B`, `cenario-alfa`).
+- **Esperado × observado:** Esperado `{"accepted": false, "requirement_id": "REQ-CAT-001", "order_count": 0, "stock_after": 5}` × Observado em `CAND-A`, `CAND-B` e `CAND-C`: `{"accepted": false, "requirement_id": "REQ-CAT-001", "error": "Produto inativo nao pode ser adicionado.", "order_count": 0, "stock_after": 5}` — **passed**.
+- **Interpretação do resultado (passou/falhou: o que isso prova e o que não prova):** O caso **passou** nos três candidatos (`cenario-alfa` e `cenario-beta`). Isso prova que, para `active = false` no `checkout`, o sistema rejeitou a operação atribuindo a falha ao `REQ-CAT-001`, sem criar pedido e sem consumir estoque. **Não prova** ausência de defeitos em produtos ativos nem em outras operações ou cenários não testados. A hipótese de "oráculo errado" foi verificada e descartada pela comparação direta com a regra do `REQ-CAT-001`.

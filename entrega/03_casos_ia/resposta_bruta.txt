@@ -1,1 +1,59 @@
-<<COLE AQUI a resposta BRUTA da IA, sem editar (incluindo texto fora do JSON).>>
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "identifier": "IA-EST-001-LIMITE",
+      "requirement_id": "REQ-EST-001",
+      "description": "Quantidade igual ao estoque disponivel (5 de 5) deve ser aceita e zerar estoque",
+      "scenario_type": "boundary",
+      "operation": "checkout",
+      "inputs": {
+        "stock": 5,
+        "quantity": 5,
+        "unit_price_cents": 10000,
+        "active": true
+      },
+      "expected": {
+        "accepted": true,
+        "order_count": 1,
+        "stock_after": 0,
+        "total_cents": 50000
+      }
+    },
+    {
+      "identifier": "IA-CAT-001-INATIVO",
+      "requirement_id": "REQ-CAT-001",
+      "description": "Produto inativo (active=false) deve ser rejeitado no checkout sem gerar pedido",
+      "scenario_type": "exception",
+      "operation": "checkout",
+      "inputs": {
+        "stock": 5,
+        "quantity": 1,
+        "unit_price_cents": 10000,
+        "active": false
+      },
+      "expected": {
+        "accepted": false,
+        "requirement_id": "REQ-CAT-001",
+        "order_count": 0,
+        "stock_after": 5
+      }
+    }
+  ]
+}
+
+Hipóteses que você deve revisar antes de executar
+
+Fronteira do estoque (IA-EST-001-LIMITE / REQ-EST-001):
+
+Hipótese assumida: A regra diz que "Quantidade igual ao estoque é aceita". Assumi que, com stock = 5 e quantity = 5 (sem cupom e produto ativo), o checkout confirma 1 pedido (order_count = 1), consome todo o estoque (stock_after = 0) e calcula 5 × 10000 = 50000 centavos (total_cents = 50000).
+O que revisar: Confira no docs/REQUISITOS.md se a operação checkout sem payment_action explícito aprova o pagamento por padrão e se todas as chaves de expected (accepted, order_count, stock_after, total_cents) são retornadas com esses nomes exatos.
+
+Produto inativo (IA-CAT-001-INATIVO / REQ-CAT-001):
+
+Hipótese assumida: A regra diz que "Apenas produto ativo entra no carrinho e no pedido". Com active = false, mesmo havendo estoque (stock = 5, quantity = 1), o pedido deve ser rejeitado (accepted = false), atribuído ao requisito REQ-CAT-001, sem criar pedido (order_count = 0) e sem consumir estoque (stock_after = 5).
+O que revisar: Verifique se a implementação pode retornar outro requirement_id ou omitir stock_after quando rejeita antes da checagem de estoque — se ocorrer falha na execução, compare primeiro com o requisito antes de alterar o oráculo.
+
+Independência do candidato:
+
+Embora o prompt mencione CAND-C (cenario-beta), os valores em expected foram derivados apenas dos requisitos (docs/REQUISITOS.md) e devem ser executados em pelo menos dois candidatos diferentes após a revisão humana na tela Casos de teste.
