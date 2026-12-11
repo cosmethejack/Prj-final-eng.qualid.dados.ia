@@ -7,10 +7,10 @@ Use `python tools/validar_entrega.py --atribuicao SUA_MATRICULA` para obter seus
 - **Matrícula:** 1126255
 - **Sistema operacional:** WINDOWS 
 - **Versão do sistema operacional:** 11 VERSAO 25H2
-- **Versão do Python:**  -V:3.14 *        Python 3.14 (64-bit)
+- **Versão do Python:**  -V:3.14.5
 - **Cenário:** Loja Qualidade — cenário oficial do Projeto Final
 - **Semente:** 20260615
-- **Data e hora de início:** 2026-12-07 16:50
+- **Data e hora de início:** 2026-12-07T16:50
 - **Requisitos atribuídos:** REQ-EST-001 e REQ-CAT-001
 - **Módulo atribuído:** cupons
 - **Ferramenta de IA:** Gemini
@@ -27,4 +27,4 @@ Use `python tools/validar_entrega.py --atribuicao SUA_MATRICULA` para obter seus
 | 4. Casos com IA             | 20:15                   | d722104        |
 | 5. Cobertura e Quality Gate | 20:30                   | 2b295af        |
 | 6. Evidência ausente        | 21:38                   | ca2b99d        |
-| 7. Decisão, IA e ética, entrega | <<PREENCHER>>           | <<PREENCHER>>  |
+| 7. Decisão, IA e ética, entrega | 21:58               | 3df7997        |
