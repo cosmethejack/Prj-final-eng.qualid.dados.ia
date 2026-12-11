@@ -7,7 +7,7 @@ Use `python tools/validar_entrega.py --atribuicao SUA_MATRICULA` para obter seus
 - **Matrícula:** 1126255
 - **Sistema operacional:** WINDOWS 
 - **Versão do sistema operacional:** 11 VERSAO 25H2
-- **Versão do Python:**  -V:3.14.5
+- **Versão do Python:** 3.14.5
 - **Cenário:** Loja Qualidade — cenário oficial do Projeto Final
 - **Semente:** 20260615
 - **Data e hora de início:** 2026-12-07T16:50

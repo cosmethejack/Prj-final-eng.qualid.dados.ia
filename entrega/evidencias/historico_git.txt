@@ -1,0 +1,10 @@
+9fc293e|2026-12-10T22:00:31-03:00|Damião|etapa 9: fechamento e identificacao final
+3df7997|2026-12-10T21:56:03-03:00|Damião|etapa 8: uso de ia e reflexao etica
+1dc70b8|2026-12-10T21:36:22-03:00|Damião|etapa 7: decisao de release justificada
+ca2b99d|2026-12-10T21:27:18-03:00|Damião|etapa 6: evidencia ausente pos-reset
+2b295af|2026-12-10T20:24:42-03:00|Damião|etapa 5: cobertura e quality gate dos 3 candidatos
+d722104|2026-12-10T20:14:17-03:00|Damião|etapa 4: casos de teste com IA e revisao humana
+a619e58|2026-12-10T19:21:17-03:00|Damião|etapa 3: interpretacao do modelo de risco
+3174984|2026-12-07T20:29:48-03:00|Damião|etapa 2: dados e indicadores de cupons
+fc5edf4|2026-12-07T19:50:16-03:00|Damião|etapa 1: identificacao e atribuicao
+60877fb|2026-12-07T19:40:34-03:00|Damião|base: laboratorio instalado
