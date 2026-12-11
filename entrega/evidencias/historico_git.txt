@@ -1,3 +1,4 @@
+1648c06|2026-12-10T22:11:37-03:00|Damião|ajuste final: versao python em 00_identificacao
 9fc293e|2026-12-10T22:00:31-03:00|Damião|etapa 9: fechamento e identificacao final
 3df7997|2026-12-10T21:56:03-03:00|Damião|etapa 8: uso de ia e reflexao etica
 1dc70b8|2026-12-10T21:36:22-03:00|Damião|etapa 7: decisao de release justificada
